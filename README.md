@@ -1,5 +1,7 @@
 # ShipSafe
 
+**[Try the live ShipSafe demo](https://shipsafe-design-nr16.endlessherb2.chatgpt.site)** · No sign-in required. The browser demo uses sample data and resets on reload. Run the MERN app below for MongoDB persistence.
+
 A MERN release readiness dashboard for developers and QA reviewers. A release can pass 98% of tests and still have a critical defect. ShipSafe shows what blocks deployment, what needs review and what the team knew when it saved an evaluation.
 
 ![Dashboard with seven sample releases](docs/dashboard.png)
