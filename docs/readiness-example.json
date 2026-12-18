@@ -1,0 +1,16 @@
+{
+  "testResults": { "total": 100, "passed": 96, "failed": 4, "skipped": 0 },
+  "bugs": [
+    { "severity": "critical", "status": "open" }
+  ],
+  "checklist": {
+    "codeReview": true,
+    "testing": true,
+    "securityReview": true,
+    "rollbackPlan": false,
+    "databaseChanges": true,
+    "databaseVerified": true,
+    "documentation": true,
+    "releaseNotes": true
+  }
+}

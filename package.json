@@ -1,0 +1,26 @@
+{
+  "name": "shipsafe",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "concurrently -k \"npm run api\" \"npm run ui\"",
+    "api": "node --env-file-if-exists=server/.env server/src/index.js",
+    "ui": "vite client",
+    "build": "vite build client",
+    "test": "node --test",
+    "demo": "concurrently -k \"node server/src/index.js --demo\" \"npm run ui\""
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "mongoose": "^9.0.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "vite": "^7.3.0"
+  }
+}

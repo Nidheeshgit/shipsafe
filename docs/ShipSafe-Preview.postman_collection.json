@@ -1,0 +1,402 @@
+{
+  "info": {
+    "name": "ShipSafe • Readiness preview",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Original example, two blockers",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:5000/api/readiness/preview",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"testResults\": {\n    \"total\": 100,\n    \"passed\": 96,\n    \"failed\": 4,\n    \"skipped\": 0\n  },\n  \"bugs\": [\n    {\n      \"severity\": \"critical\",\n      \"status\": \"open\"\n    }\n  ],\n  \"checklist\": {\n    \"codeReview\": true,\n    \"testing\": true,\n    \"securityReview\": true,\n    \"rollbackPlan\": false,\n    \"databaseChanges\": true,\n    \"databaseVerified\": true,\n    \"documentation\": true,\n    \"releaseNotes\": true\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Original example, two blockers\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.decision).to.equal(\"BLOCKED\");",
+              "  pm.expect(data.blockers.length).to.equal(2);",
+              "  pm.expect(data.warnings.length).to.equal(0);",
+              "  pm.expect(data.testPassRate).to.equal(96);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Resolved bug, rollback missing",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:5000/api/readiness/preview",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"testResults\": {\n    \"total\": 100,\n    \"passed\": 96,\n    \"failed\": 4,\n    \"skipped\": 0\n  },\n  \"bugs\": [\n    {\n      \"severity\": \"critical\",\n      \"status\": \"resolved\"\n    }\n  ],\n  \"checklist\": {\n    \"codeReview\": true,\n    \"testing\": true,\n    \"securityReview\": true,\n    \"rollbackPlan\": false,\n    \"databaseChanges\": true,\n    \"databaseVerified\": true,\n    \"documentation\": true,\n    \"releaseNotes\": true\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Resolved bug, rollback missing\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.decision).to.equal(\"BLOCKED\");",
+              "  pm.expect(data.blockers.length).to.equal(1);",
+              "  pm.expect(data.warnings.length).to.equal(0);",
+              "  pm.expect(data.testPassRate).to.equal(96);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "All checks complete",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:5000/api/readiness/preview",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"testResults\": {\n    \"total\": 100,\n    \"passed\": 96,\n    \"failed\": 4,\n    \"skipped\": 0\n  },\n  \"bugs\": [],\n  \"checklist\": {\n    \"codeReview\": true,\n    \"testing\": true,\n    \"securityReview\": true,\n    \"rollbackPlan\": true,\n    \"databaseChanges\": true,\n    \"databaseVerified\": true,\n    \"documentation\": true,\n    \"releaseNotes\": true\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"All checks complete\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.decision).to.equal(\"READY\");",
+              "  pm.expect(data.blockers.length).to.equal(0);",
+              "  pm.expect(data.warnings.length).to.equal(0);",
+              "  pm.expect(data.testPassRate).to.equal(96);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Exactly 90 percent",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:5000/api/readiness/preview",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"testResults\": {\n    \"passed\": 90,\n    \"total\": 100,\n    \"failed\": 10,\n    \"skipped\": 0\n  },\n  \"bugs\": [],\n  \"checklist\": {\n    \"codeReview\": true,\n    \"testing\": true,\n    \"securityReview\": true,\n    \"rollbackPlan\": true,\n    \"databaseChanges\": true,\n    \"databaseVerified\": true,\n    \"documentation\": true,\n    \"releaseNotes\": true\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Exactly 90 percent\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.decision).to.equal(\"NEEDS_REVIEW\");",
+              "  pm.expect(data.blockers.length).to.equal(0);",
+              "  pm.expect(data.warnings.length).to.equal(1);",
+              "  pm.expect(data.testPassRate).to.equal(90);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "94.999 percent",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:5000/api/readiness/preview",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"testResults\": {\n    \"passed\": 94999,\n    \"total\": 100000,\n    \"failed\": 5001,\n    \"skipped\": 0\n  },\n  \"bugs\": [],\n  \"checklist\": {\n    \"codeReview\": true,\n    \"testing\": true,\n    \"securityReview\": true,\n    \"rollbackPlan\": true,\n    \"databaseChanges\": true,\n    \"databaseVerified\": true,\n    \"documentation\": true,\n    \"releaseNotes\": true\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"94.999 percent\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.decision).to.equal(\"NEEDS_REVIEW\");",
+              "  pm.expect(data.blockers.length).to.equal(0);",
+              "  pm.expect(data.warnings.length).to.equal(1);",
+              "  pm.expect(data.testPassRate).to.equal(94.999);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Exactly 95 percent",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:5000/api/readiness/preview",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"testResults\": {\n    \"passed\": 95,\n    \"total\": 100,\n    \"failed\": 5,\n    \"skipped\": 0\n  },\n  \"bugs\": [],\n  \"checklist\": {\n    \"codeReview\": true,\n    \"testing\": true,\n    \"securityReview\": true,\n    \"rollbackPlan\": true,\n    \"databaseChanges\": true,\n    \"databaseVerified\": true,\n    \"documentation\": true,\n    \"releaseNotes\": true\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Exactly 95 percent\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.decision).to.equal(\"READY\");",
+              "  pm.expect(data.blockers.length).to.equal(0);",
+              "  pm.expect(data.warnings.length).to.equal(0);",
+              "  pm.expect(data.testPassRate).to.equal(95);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "No tests",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:5000/api/readiness/preview",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"testResults\": {\n    \"passed\": 0,\n    \"total\": 0,\n    \"failed\": 0,\n    \"skipped\": 0\n  },\n  \"bugs\": [],\n  \"checklist\": {\n    \"codeReview\": true,\n    \"testing\": true,\n    \"securityReview\": true,\n    \"rollbackPlan\": true,\n    \"databaseChanges\": true,\n    \"databaseVerified\": true,\n    \"documentation\": true,\n    \"releaseNotes\": true\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"No tests\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.decision).to.equal(\"BLOCKED\");",
+              "  pm.expect(data.blockers.length).to.equal(1);",
+              "  pm.expect(data.warnings.length).to.equal(0);",
+              "  pm.expect(data.testPassRate).to.equal(null);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Blockers take priority over warnings",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:5000/api/readiness/preview",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"testResults\": {\n    \"total\": 100,\n    \"passed\": 96,\n    \"failed\": 4,\n    \"skipped\": 0\n  },\n  \"bugs\": [\n    {\n      \"severity\": \"critical\",\n      \"status\": \"open\"\n    }\n  ],\n  \"checklist\": {\n    \"codeReview\": true,\n    \"testing\": true,\n    \"securityReview\": true,\n    \"rollbackPlan\": false,\n    \"databaseChanges\": true,\n    \"databaseVerified\": true,\n    \"documentation\": true,\n    \"releaseNotes\": false\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Blockers take priority over warnings\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.decision).to.equal(\"BLOCKED\");",
+              "  pm.expect(data.blockers.length).to.equal(2);",
+              "  pm.expect(data.warnings.length).to.equal(1);",
+              "  pm.expect(data.testPassRate).to.equal(96);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Missing counts",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:5000/api/readiness/preview",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"testResults\": {\n    \"total\": 5,\n    \"passed\": 5\n  },\n  \"bugs\": [],\n  \"checklist\": {\n    \"codeReview\": true,\n    \"testing\": true,\n    \"securityReview\": true,\n    \"rollbackPlan\": true,\n    \"databaseChanges\": true,\n    \"databaseVerified\": true,\n    \"documentation\": true,\n    \"releaseNotes\": true\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Missing counts\", function () {",
+              "  pm.response.to.have.status(400);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.error).to.be.a('string');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Inconsistent totals",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:5000/api/readiness/preview",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"testResults\": {\n    \"total\": 100,\n    \"passed\": 80,\n    \"failed\": 15,\n    \"skipped\": 10\n  },\n  \"bugs\": [],\n  \"checklist\": {\n    \"codeReview\": true,\n    \"testing\": true,\n    \"securityReview\": true,\n    \"rollbackPlan\": true,\n    \"databaseChanges\": true,\n    \"databaseVerified\": true,\n    \"documentation\": true,\n    \"releaseNotes\": true\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Inconsistent totals\", function () {",
+              "  pm.response.to.have.status(400);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.error).to.be.a('string');",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
