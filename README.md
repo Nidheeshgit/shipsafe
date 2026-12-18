@@ -99,3 +99,23 @@ I used the Code0 VS Code extension during four tasks on an earlier iteration. Ch
 ## Limitations
 
 This is a single-workspace local application for manually supplied evidence. It has no authentication or CI integration and does not deploy software. Keep it on loopback. Demo changes reset on server restart. List responses include history, so this design suits small projects. Limits are 100 bugs, 100 evaluations and a 10 MB history budget per release. Unsaved form edits are lost when switching tabs. A failed initial database connection requires a restart. The production build generates frontend assets only.
+
+## Automated quality checks
+
+The [GitHub Actions workflow](.github/workflows/quality.yml) runs on pushes and pull requests. It uses Node 24, a disposable MongoDB 7 service and Chrome. It does not deploy the app or require Atlas credentials.
+
+1. Install Node 24 and Chrome. From the project root run `npm ci`, `npm test` and `npm run build`. The MongoDB lifecycle test requires the disposable server described above. Without it, 52 tests run and one is skipped.
+2. Run `npm run e2e` after the build. Selenium opens the built UI against an isolated in-memory API. It creates a release, confirms that 100% passing tests alone leave it blocked, completes the checklist including database verification, then checks the saved Ready decision in History. Selenium Manager may need internet access for a matching driver. To use an installed driver set CHROMEDRIVER to its executable path.
+3. Run `npm run benchmark` to write benchmark.json. The job uploads this file as readiness-benchmark. No running app is needed. Both QA scripts start and close private loopback servers.
+
+### Local benchmark
+
+[Raw results](docs/benchmark-local.json) for POST /api/readiness/preview, Node 24 on Linux. Each level uses 60 warm-up requests followed by 600 timed requests, split equally among Ready, Needs review and Blocked. Workers send the next request after reading the previous response. Time includes local HTTP and JSON parsing. Timeouts, unexpected decisions and HTTP errors fail the check.
+
+| Concurrent workers | Requests | Errors | Median (ms) | p95 (ms) | p99 (ms) | Requests/s |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 600 | 0 | 0.56 | 1.12 | 3.20 | 1535 |
+| 10 | 600 | 0 | 4.08 | 7.72 | 10.54 | 2155 |
+| 25 | 600 | 0 | 8.53 | 24.60 | 25.42 | 2344 |
+
+These measurements cover one local run of a stateless endpoint. The client and server share a Node process. Database writes, external network latency and production capacity are outside the test. Compare repeated runs on equivalent hardware before setting latency limits.

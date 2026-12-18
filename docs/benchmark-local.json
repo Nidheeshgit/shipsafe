@@ -1,0 +1,34 @@
+{
+  "node": "v24.24.0",
+  "platform": "linux",
+  "path": "/api/readiness/preview",
+  "runs": [
+    {
+      "concurrency": 1,
+      "count": 600,
+      "errors": 0,
+      "p50Ms": 0.56,
+      "p95Ms": 1.12,
+      "p99Ms": 3.2,
+      "requestsPerSecond": 1535
+    },
+    {
+      "concurrency": 10,
+      "count": 600,
+      "errors": 0,
+      "p50Ms": 4.08,
+      "p95Ms": 7.72,
+      "p99Ms": 10.54,
+      "requestsPerSecond": 2155
+    },
+    {
+      "concurrency": 25,
+      "count": 600,
+      "errors": 0,
+      "p50Ms": 8.53,
+      "p95Ms": 24.6,
+      "p99Ms": 25.42,
+      "requestsPerSecond": 2344
+    }
+  ]
+}

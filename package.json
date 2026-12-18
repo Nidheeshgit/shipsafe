@@ -11,7 +11,9 @@
     "ui": "vite client",
     "build": "vite build client",
     "test": "node --test",
-    "demo": "concurrently -k \"node server/src/index.js --demo\" \"npm run ui\""
+    "demo": "concurrently -k \"node server/src/index.js --demo\" \"npm run ui\"",
+    "e2e": "node qa/browser.js",
+    "benchmark": "node qa/benchmark.js"
   },
   "dependencies": {
     "express": "^5.1.0",
@@ -21,6 +23,7 @@
   },
   "devDependencies": {
     "concurrently": "^9.2.1",
+    "selenium-webdriver": "^4.55.0",
     "vite": "^7.3.0"
   }
 }
