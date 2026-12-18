@@ -105,7 +105,7 @@ This is a single-workspace local application for manually supplied evidence. It 
 The [GitHub Actions workflow](.github/workflows/quality.yml) runs on pushes and pull requests. It uses Node 24, a disposable MongoDB 7 service and Chrome. It does not deploy the app or require Atlas credentials.
 
 1. Install Node 24 and Chrome. From the project root run `npm ci`, `npm test` and `npm run build`. The MongoDB lifecycle test requires the disposable server described above. Without it, 52 tests run and one is skipped.
-2. Run `npm run e2e` after the build. Selenium opens the built UI against an isolated in-memory API. It creates a release, confirms that 100% passing tests alone leave it blocked, completes the checklist including database verification, then checks the saved Ready decision in History. Selenium Manager may need internet access for a matching driver. To use an installed driver set CHROMEDRIVER to its executable path.
+2. Run `npm run e2e` after the build. Selenium opens the built UI against an isolated in-memory API. It creates a release, confirms that 100% passing tests alone leave it blocked, completes the checklist including database verification, then checks the saved Ready decision in History. It reports a critical defect and confirms the live decision changes to Blocked while the snapshot remains Ready. Selenium Manager may need internet access for a matching driver. To use an installed driver set CHROMEDRIVER to its executable path.
 3. Run `npm run benchmark` to write benchmark.json. The job uploads this file as readiness-benchmark. No running app is needed. Both QA scripts start and close private loopback servers.
 
 ### Local benchmark

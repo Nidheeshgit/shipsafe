@@ -54,7 +54,14 @@ try {
   await click('Overview')
   await click('Save evaluation')
   await css('dialog button .badge.READY')
-  console.log('PASS: create release, enter tests, complete checklist, verify Ready and saved history')
+  await click('Bugs')
+  await fill('title', 'Checkout loses payment confirmation')
+  await click('Report bug')
+  await css('dialog .notice.BLOCKED')
+  await (await find(By.xpath("//dialog//button[normalize-space(.)='History']"))).click()
+  await css('dialog button .badge.READY')
+  await css('dialog .notice.BLOCKED')
+  console.log('PASS: release blocked, verified, saved, then blocked by a critical bug with history intact')
 } finally {
   try { await driver?.quit() } finally { api.close(); await web?.close() }
 }
